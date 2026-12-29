@@ -1,0 +1,6 @@
+<!doctype html><title>Demo studio</title><input id="t" type="password" placeholder="Test token"><button id="b">Generate Video</button><pre id="o"></pre>
+<script src="config.js"></script><script>
+b.onclick=async()=>{const H={Authorization:"Bearer "+t.value,"Idempotency-Key":crypto.randomUUID()};
+try{const r=await fetch(API_BASE+"/generate",{method:"POST",headers:H}),j=await r.json();if(!r.ok)throw j.detail;
+const poll=async()=>{const s=await(await fetch(API_BASE+"/jobs/"+j.job_id,{headers:H})).json();o.textContent=s.status;if(["queued","running"].includes(s.status))setTimeout(poll,3000)};poll()}catch(e){o.textContent="Error: "+e}}
+</script>

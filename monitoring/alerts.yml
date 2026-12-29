@@ -1,0 +1,9 @@
+groups:
+- name: app
+  rules:
+  - {alert: FrontendMisconfigured, expr: frontend_config_ok == 0, for: 1m}
+  - {alert: NoWorkers, expr: workers_alive == 0, for: 1m}
+  - {alert: HighJobFailures, expr: job_failure_ratio > 0.2, for: 2m}
+  - {alert: QueueBacklog, expr: queue_length > 30, for: 2m}
+  - {alert: AuthFailureSpike, expr: 'sum(increase(http_requests_total{status="401"}[5m])) > 20'}
+  - {alert: AbnormalTraffic, expr: 'sum(rate(http_requests_total[1m])) > 15', for: 1m}
