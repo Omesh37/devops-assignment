@@ -56,7 +56,7 @@ The demo project keeps balances and job states but **no credit ledger**, so this
 | Control | How it helps | State in demo project |
 |---|---|---|
 | CI check rejecting `localhost` in `web/` | Stops this bad value before release | Added; passes on the correct config. Not yet tested with a bad value, and it does not block manual deployment |
-| `FrontendMisconfigured` alert | Detects a wrong served API address, designed to fire in about 2 min | Added; record the drill result here |
+| `FrontendMisconfigured` alert | Detects a wrong served API address, designed to fire in about 2 min | Added; fired in a local drill |
 | Deduct only on success | Failed jobs cost the user nothing | Implemented; failed load-test jobs were not charged |
 | Post-deployment browser test | Catches any broken generation journey | Not built |
 | Alert when generations stop while users are active | Catches causes the config check misses | Not built |
