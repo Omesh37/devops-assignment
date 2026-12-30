@@ -11,21 +11,25 @@ services:
   monitor: {<<: *app, command: python monitor.py}
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     env_file: .env
     volumes: [pg:/var/lib/postgresql/data]
     healthcheck: {test: pg_isready -U postgres, interval: 3s, retries: 20}
-  redis: {image: redis:7-alpine, command: redis-server --appendonly yes, volumes: [rd:/data]}
+  redis: {image: redis:7-alpine, restart: unless-stopped, command: redis-server --appendonly yes, volumes: [rd:/data]}
   web:
     image: nginx:1.27-alpine
+    restart: unless-stopped
     ports: ["127.0.0.1:8088:80"]
     volumes: ["./web:/usr/share/nginx/html:ro", "./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on: [api]
   prometheus:
     image: prom/prometheus:v3.1.0
+    restart: unless-stopped
     ports: ["127.0.0.1:9090:9090"]
     volumes: ["./monitoring:/etc/prometheus:ro"]
   grafana:
     image: grafana/grafana:11.4.0
+    restart: unless-stopped
     env_file: .env
     ports: ["127.0.0.1:3000:3000"]
     volumes: ["./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro", "./monitoring/grafana/dash:/dash:ro"]
