@@ -55,7 +55,7 @@ flowchart LR
 
   3. Security assessment: asset, threat, control, evidence
   flowchart LR
-  A1["Job records"] --> T1["Another user reads them"] --> C1["Query filtered by user ID"] --> E1["NOT YET TESTED"]
+  A1["Job records"] --> T1["Another user reads them"] --> C1["Query filtered by user ID"] --> E1["User B got 404, owner got 200"]
   A2["API"] --> T2["Unauthorised use"] --> C2["Bearer token, 401"] --> E2["50 of 50 bad-token requests rejected"]
   A3["Server config"] --> T3["Public download of nginx.conf"] --> C3["Moved out of web root"] --> E3["Before 200, after 404"]
   A4["Dependencies"] --> T4["7 Starlette advisories"] --> C4["Upgrade and CI audit"] --> E4["CI run 3 passed"]
@@ -63,4 +63,4 @@ flowchart LR
   A6["API and content"] --> T6["Scraping and bulk requests"] --> C6["nginx rate limit, traffic alert"] --> E6["399 of 500 burst requests got 429"]
   A7["Database"] --> T7["Full access if API is compromised"] --> C7["Least-privilege role - planned"] --> E7["OPEN"]
   classDef open stroke-dasharray: 5 5
-  class E1,C7,E7 open
+  class C7,E7 open

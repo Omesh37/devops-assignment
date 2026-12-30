@@ -13,9 +13,9 @@ Tested only against my own local demo with test data. Owner for all items: repos
 | F6 | Medium | Availability | No alert is designed to detect a stopped API (rule review) | An outage could go unnoticed | Add an `up == 0` alert | Open |
 | F7 | Medium | Transport | No TLS or edge WAF | Tokens would travel unencrypted if hosted | TLS and Cloudflare before any hosting | Open |
 
-**Controls tested:** 50 of 50 invalid-token requests returned 401. In a 500-request burst, 399 received 429.
+**Controls tested:** 50 of 50 invalid-token requests returned 401. In a 500-request burst, 399 received 429. User B got 404 for user A's job (owner got 200).
 
-**Not yet tested:** access to another user's job, detection of slow scraping.
+**Not yet tested:** detection of slow scraping.
 
 **Limits:** rate limiting is per IP address, so slow or distributed scraping can pass. There is no bot challenge.
 
